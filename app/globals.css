@@ -1,0 +1,363 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced Background Patterns with Grain and Textures */
+.bg-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.15) 1px, transparent 0);
+  background-size: 20px 20px;
+  position: relative;
+}
+
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 25% 25%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.02) 0%, transparent 50%);
+  background-size: 60px 60px, 40px 40px;
+  pointer-events: none;
+}
+
+.bg-subtle-grid {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.08) 0.5px, transparent 0.5px);
+  background-size: 20px 20px, 20px 20px, 15px 15px;
+}
+
+.bg-subtle-dots {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.01) 0%, transparent 70%);
+  background-size: 15px 15px, 80px 80px;
+}
+
+.bg-subtle-lines {
+  background-image: linear-gradient(45deg, transparent 40%, rgba(0, 0, 0, 0.02) 50%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, rgba(0, 0, 0, 0.015) 50%, transparent 60%),
+    radial-gradient(circle at 3px 3px, rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 30px 30px, 25px 25px, 12px 12px;
+}
+
+.bg-hero-pattern {
+  background-image: radial-gradient(circle at 25% 25%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+    linear-gradient(135deg, transparent 40%, rgba(0, 0, 0, 0.01) 50%, transparent 60%),
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.1) 0.5px, transparent 0.5px);
+  background-size: 100px 100px, 80px 80px, 40px 40px, 18px 18px;
+}
+
+.bg-dashboard-pattern {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.06) 0.8px, transparent 0.8px),
+    linear-gradient(45deg, transparent 48%, rgba(0, 0, 0, 0.008) 50%, transparent 52%);
+  background-size: 24px 24px, 24px 24px, 16px 16px, 60px 60px;
+}
+
+.bg-form-builder-pattern {
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%),
+    radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.08) 0.5px, transparent 0.5px);
+  background-size: 100% 100%, 120px 120px, 100px 100px, 20px 20px;
+}
+
+.bg-auth-pattern {
+  background-image: linear-gradient(30deg, transparent 40%, rgba(0, 0, 0, 0.015) 50%, transparent 60%),
+    linear-gradient(-30deg, transparent 40%, rgba(0, 0, 0, 0.015) 50%, transparent 60%),
+    radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.07) 1px, transparent 0),
+    linear-gradient(0deg, transparent 49%, rgba(0, 0, 0, 0.005) 50%, transparent 51%);
+  background-size: 60px 60px, 60px 60px, 14px 14px, 100px 100px;
+}
+
+.bg-public-form-pattern {
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.02) 0%, transparent 70%),
+    linear-gradient(90deg, transparent 49%, rgba(0, 0, 0, 0.008) 50%, transparent 51%),
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.06) 0.5px, transparent 0.5px);
+  background-size: 50px 50px, 80px 80px, 16px 16px;
+}
+
+.bg-responses-pattern {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.012) 1px, transparent 1px),
+    radial-gradient(circle at 25% 75%, rgba(0, 0, 0, 0.015) 0%, transparent 60%),
+    radial-gradient(circle at 75% 25%, rgba(0, 0, 0, 0.015) 0%, transparent 60%);
+  background-size: 28px 28px, 28px 28px, 90px 90px, 70px 70px;
+}
+
+.bg-analytics-pattern {
+  background-image: linear-gradient(45deg, transparent 45%, rgba(0, 0, 0, 0.008) 50%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, rgba(0, 0, 0, 0.008) 50%, transparent 55%),
+    radial-gradient(circle at 3px 3px, rgba(0, 0, 0, 0.05) 1px, transparent 0),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.01) 0%, transparent 80%);
+  background-size: 40px 40px, 35px 35px, 18px 18px, 100px 100px;
+}
+
+/* Decorative Elements with Enhanced Textures */
+.decorative-line {
+  position: relative;
+}
+
+.decorative-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+}
+
+.decorative-line::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 5px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
+}
+
+.decorative-corner {
+  position: relative;
+}
+
+.decorative-corner::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+  background: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+}
+
+.decorative-corner::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 20px;
+  height: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  background: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+}
+
+/* Enhanced Floating Elements */
+.floating-element {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.03;
+}
+
+.floating-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+}
+
+.floating-square {
+  width: 100px;
+  height: 100px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  background: linear-gradient(45deg, rgba(0, 0, 0, 0.01) 0%, transparent 50%, rgba(0, 0, 0, 0.01) 100%);
+}
+
+.floating-line {
+  width: 150px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, currentColor 50%, transparent 100%);
+  position: relative;
+}
+
+.floating-line::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.01) 50%, transparent 100%);
+}
+
+/* Textured Card Backgrounds */
+.card-textured {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.03) 0.5px, transparent 0.5px);
+  background-size: 12px 12px;
+  position: relative;
+}
+
+.card-textured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Header with Texture */
+.header-textured {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%),
+    radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.02) 1px, transparent 0);
+  background-size: 100% 100%, 20px 20px;
+  backdrop-filter: blur(8px);
+}
+
+/* Animation for subtle movement with texture */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-2deg);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.05;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.animate-float-slow {
+  animation: float 10s ease-in-out infinite;
+  animation-delay: -4s;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
+
+/* Gradient Overlays for Enhanced Depth */
+.gradient-overlay-top {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+}
+
+.gradient-overlay-bottom {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0%, transparent 100%);
+}
+
+/* Noise Texture */
+.noise-texture {
+  background-image: radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.01) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.01) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0, 0, 0, 0.005) 0%, transparent 50%);
+  background-size: 60px 60px, 80px 80px, 40px 40px;
+}
+
+/* Mesh Gradient Background */
+.mesh-gradient {
+  background: radial-gradient(at 40% 20%, rgba(0, 0, 0, 0.01) 0%, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(0, 0, 0, 0.008) 0%, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(0, 0, 0, 0.012) 0%, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(0, 0, 0, 0.006) 0%, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(0, 0, 0, 0.01) 0%, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(0, 0, 0, 0.008) 0%, transparent 50%),
+    radial-gradient(at 0% 0%, rgba(0, 0, 0, 0.005) 0%, transparent 50%);
+}
