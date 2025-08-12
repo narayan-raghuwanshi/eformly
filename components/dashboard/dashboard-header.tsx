@@ -13,6 +13,7 @@ import { Zap, User, Settings, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { toast } from "@/components/ui/use-toast"
+import { companyName } from "@/lib/constants"
 
 export function DashboardHeader() {
   const router = useRouter()
@@ -42,7 +43,7 @@ export function DashboardHeader() {
           <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
             <Zap className="w-5 h-5 text-white" />
           </div>
-          <span className="text-xl font-bold text-black">FormFlux</span>
+          <span className="text-xl font-bold text-black">{companyName}</span>
         </Link>
 
         <DropdownMenu>

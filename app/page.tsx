@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { companyName } from "@/lib/constants"
 import { ArrowRight, Zap, Palette, BarChart3 } from "lucide-react"
 import Link from "next/link"
 
@@ -34,7 +35,7 @@ export default function HomePage() {
             <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center shadow-sm">
               <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-black">FormFlux</span>
+            <span className="text-xl font-bold text-black">{companyName}</span>
           </div>
           <nav className="hidden md:flex items-center space-x-6">
             <Link href="/features" className="text-gray-600 hover:text-black transition-colors">
@@ -93,7 +94,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-subtle-dots noise-texture"></div>
         <div className="absolute inset-0 gradient-overlay-top"></div>
         <div className="relative z-10">
-          <h2 className="text-3xl font-bold text-center mb-12 text-black">Why Choose FormFlux?</h2>
+          <h2 className="text-3xl font-bold text-center mb-12 text-black">{companyName}</h2>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="text-center border-gray-200 decorative-corner hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
               <CardHeader>
@@ -150,7 +151,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
           <p className="text-xl mb-8 text-gray-300">
-            Join thousands of users who trust FormFlux for their form building needs
+            Join thousands of users who trust {companyName} for their form building needs
           </p>
           <Button
             size="lg"
@@ -173,9 +174,9 @@ export default function HomePage() {
               <div className="w-6 h-6 bg-black rounded flex items-center justify-center shadow-sm">
                 <Zap className="w-4 h-4 text-white" />
               </div>
-              <span className="font-semibold text-black">FormFlux</span>
+              <span className="font-semibold text-black">{companyName}</span>
             </div>
-            <p className="text-gray-600">© 2024 FormFlux. All rights reserved.</p>
+            <p className="text-gray-600">© 2024 {companyName}. All rights reserved.</p>
           </div>
         </div>
       </footer>

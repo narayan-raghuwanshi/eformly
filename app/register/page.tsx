@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Zap, Eye, EyeOff, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { toast } from "@/components/ui/use-toast"
+import { companyName } from "@/lib/constants"
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -93,7 +94,7 @@ export default function RegisterPage() {
       if (response.ok) {
         toast({
           title: "Account created successfully!",
-          description: "Welcome to FormFlux. You can now start creating forms.",
+          description: `Welcome to ${companyName}. You can now start creating forms.`,
         })
         router.push("/login")
       } else {
@@ -138,7 +139,7 @@ export default function RegisterPage() {
             <div className="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
               <Zap className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold text-black">FormFlux</span>
+            <span className="text-2xl font-bold text-black">{companyName}</span>
           </Link>
           <h1 className="text-2xl font-bold text-black mb-2">Create your account</h1>
           <p className="text-gray-600">Start building beautiful forms today</p>

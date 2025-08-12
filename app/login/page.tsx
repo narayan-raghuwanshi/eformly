@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Zap, Eye, EyeOff, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { toast } from "@/components/ui/use-toast"
+import { companyName } from "@/lib/constants"
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({
@@ -119,7 +120,7 @@ export default function LoginPage() {
             <div className="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
               <Zap className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold text-black">FormFlux</span>
+            <span className="text-2xl font-bold text-black">{companyName}</span>
           </Link>
           <h1 className="text-2xl font-bold text-black mb-2">Welcome back</h1>
           <p className="text-gray-600">Sign in to your account to continue</p>
